@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+/* ============================================================
+   Catholic Academic Article — Design System
+   Color Palette: Parchment, Vatican Red, Antique Gold
+   Typography: Playfair Display (headings), Lora (body)
+   ============================================================ */
+
+/* --- Tailwind v4 Theme Tokens --- */
+@theme inline {
+  /* Color tokens mapped to CSS variables for dynamic styling */
+  --color-parchment: var(--parchment);
+  --color-parchment-warm: var(--parchment-warm);
+  --color-crimson: var(--crimson);
+  --color-gold: var(--gold);
+  --color-gold-decor: var(--gold-decor);
+  --color-charcoal: var(--charcoal);
+  --color-dark-text: var(--dark-text);
+  --color-dark-text-muted: var(--dark-text-muted);
+
+  /* Font families */
+  --font-heading: var(--font-playfair), "Georgia", serif;
+  --font-body: var(--font-lora), "Georgia", serif;
+}
+
+/* --- Tailwind v4 Dark Mode Configuration --- */
+/* Binds the 'dark:' variant to the '.dark' class rather than the OS media query */
+@custom-variant dark (&:is(.dark *));
+
+/* --- Base Styles --- */
+:root {
+  --background: #FDFBF7;     /* Clean, premium archival paper */
+  --foreground: #0C0A09;     /* Stone 950 - deepest warm black for ultimate crispness */
+
+  --parchment: #FDFBF7;
+  --parchment-warm: #F4F0E6;  /* Elegant contrast for sidebars/footers */
+  --crimson: #901A1E;        /* Deeper, more legible Vatican Red */
+  --gold: #966F33;           /* Dark antique gold for excellent text contrast */
+  --gold-decor: #C5A059;     /* Classic bright gold for borders/icons */
+  
+  --charcoal: #0C0A09;       /* Deepest ink for main text */
+  --dark-text: #0C0A09;      /* Alias for main text */
+  --dark-text-muted: #44403C;/* Stone 700 - highly legible muted text */
+
+  color-scheme: light;
+}
+
+.dark {
+  --background: #1A202C;     /* Deep slate dark background */
+  --foreground: #CBD5E0;
+
+  --parchment: #1A202C;
+  --parchment-warm: #2D3748;
+  --crimson: #E53E3E;        /* High-contrast red for dark mode */
+  --gold: #C5A059;           /* Standard Antique Gold for dark contrast */
+  --gold-decor: #C5A059;
+  --charcoal: #CBD5E0;
+  --dark-text: #CBD5E0;
+  --dark-text-muted: #A0AEC0;
+
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* --- Selection Color --- */
+::selection {
+  background-color: rgba(140, 28, 32, 0.15);
+  color: #8C1C20;
+}
+
+.dark ::selection {
+  background-color: rgba(197, 160, 89, 0.2);
+  color: #C5A059;
+}
+
+/* --- Scrollbar Styling --- */
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 89, 0.3) transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar {
+  width: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb {
+  background-color: rgba(197, 160, 89, 0.3);
+  border-radius: 4px;
+}
+
+.scrollbar-thin::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(197, 160, 89, 0.5);
+}
+
+/* --- Smooth scrolling for the whole page --- */
+html {
+  scroll-behavior: smooth;
+}
+
+/* --- Typography fine-tuning --- */
+.font-heading {
+  font-family: var(--font-heading);
+  font-feature-settings: "liga" 1, "kern" 1;
+}
+
+.font-body {
+  font-family: var(--font-body);
+  font-feature-settings: "liga" 1, "kern" 1, "onum" 1;
+}
+
+/* --- Fade-in animation for page load --- */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* --- Blockquote nested paragraph fix --- */
+blockquote p {
+  margin-bottom: 0;
+  font-style: italic;
+}
+
+blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Print styles --- */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white;
+    color: black;
+    font-size: 12pt;
+  }
+}
